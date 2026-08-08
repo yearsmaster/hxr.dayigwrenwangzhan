@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+    <title>黄熙锐 · 夏日个人主页</title>
+    <meta name="description" content="黄熙锐的个人主页 - 重庆工业职业技术大学 · 车辆工程学院 · 新能源汽车工程技术">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <style>
+        /* ===== 全局 ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-text-size-adjust: 100%;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, -apple-system, sans-serif;
+            background: linear-gradient(145deg, #c9f0ff, #fff5e6 70%, #fde8d4);
+            color: #1e2a3a;
+            padding: 16px 12px 40px;
+            min-height: 100vh;
+            min-height: 100dvh;
+            overflow-x: hidden;
+        }
+        /* 模态框打开时锁定背景滚动 */
+        body.modal-open {
+            overflow: hidden;
+            /* iOS 安全区域适配 */
+            padding-right: env(safe-area-inset-right, 0px);
+            padding-left: env(safe-area-inset-left, 0px);
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            contain: layout style;
+        }
+
+        /* ===== 顶部目录导航条 (固定) ===== */
+        .toc-wrapper {
+            background: rgba(255, 255, 255, .85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 60px;
+            padding: 10px 14px;
+            margin-bottom: 28px;
+            box-shadow: 0 8px 28px rgba(42, 157, 143, .12), 0 2px 0 0 rgba(255, 215, 0, .2);
+            border: 1px solid rgba(255, 215, 0, .25);
+            position: sticky;
+            top: 12px;
+            z-index: 40;
+            contain: layout style;
+        }
+        .toc-scroll {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding: 4px 2px 6px;
+            scrollbar-width: thin;
+            -webkit-overflow-scrolling: touch;
+            flex-wrap: nowrap;
+            /* 触控优化：惯性滚动 */
+            scroll-snap-type: x proximity;
+        }
+        .toc-scroll::-webkit-scrollbar {
+            height: 3px;
+        }
+        .toc-scroll::-webkit-scrollbar-thumb {
+            background: #f4a261;
+            border-radius: 20px;
+        }
+        .toc-link {
+            flex: 0 0 auto;
+            background: rgba(42, 157, 143, .08);
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-size: .85rem;
+            font-weight: 600;
+            color: #2a5c55;
+            text-decoration: none;
+            white-space: nowrap;
+            border: 1px solid transparent;
+            transition: .25s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            touch-action: manipulation;
+            min-height: 44px;
+            min-width: 44px;
+            scroll-snap-align: start;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        .toc-link i {
+            font-size: .8rem;
+            color: #f4a261;
+            pointer-events: none;
+        }
+        .toc-link:active {
+            background: #f4a261;
+            color: #fff;
+            border-color: #e9c46a;
+            transform: scale(.96);
+        }
+        .toc-link:active i {
+            color: #fff;
+        }
+
+        /* ===== 章节卡片 ===== */
+        .chapter {
+            background: rgba(255, 255, 255, .7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 36px;
+            padding: 28px 24px;
+            margin-bottom: 28px;
+            box-shadow: 0 12px 32px rgba(42, 157, 143, .08), 0 4px 0 0 rgba(255, 215, 0, .15);
+            border: 1px solid rgba(255, 255, 255, .7);
+            position: relative;
+            overflow: hidden;
+            scroll-margin-top: 80px;
+            contain: layout style paint;
+            /* 关键：跳转偏移量，避开固定导航 */
+        }
+        .chapter:after {
+            content: "☀️";
+            position: absolute;
+            right: 20px;
+            bottom: 20px;
+            font-size: 2rem;
+            opacity: .08;
+            pointer-events: none;
+        }
+        .chapter-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 2px dashed rgba(42, 157, 143, .15);
+        }
+        .chapter-header .num {
+            background: linear-gradient(135deg, #f4a261, #e9c46a);
+            color: #fff;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: .9rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(244, 162, 97, .3);
+        }
+        .chapter-header h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: -.3px;
+            background: linear-gradient(135deg, #264653, #2a9d8f);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        .chapter-header h2 i {
+            background: 0 0;
+            -webkit-background-clip: unset;
+            background-clip: unset;
+            color: #2a9d8f;
+            margin-right: 8px;
+        }
+
+        /* ===== 内容样式 ===== */
+        .about-text p {
+            margin-bottom: 14px;
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #1e2a3a;
+        }
+        .about-text p i {
+            color: #f4a261;
+            width: 22px;
+            margin-right: 6px;
+            text-align: center;
+        }
+        .highlight-box {
+            background: rgba(255, 215, 0, .08);
+            border-radius: 16px;
+            padding: 16px 18px;
+            border-left: 4px solid #f4a261;
+            margin: 12px 0 4px;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+        }
+        .hobby-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 8px;
+        }
+        .hobby-tag {
+            background: rgba(255, 255, 255, .8);
+            padding: 10px 20px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: .9rem;
+            box-shadow: 0 4px 12px rgba(42, 157, 143, .06);
+            border: 1px solid rgba(42, 157, 143, .1);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1 0 auto;
+            max-width: 100%;
+            transition: .2s;
+            touch-action: manipulation;
+            min-height: 48px;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        .hobby-tag:active {
+            transform: scale(.96);
+            background: #2a9d8f;
+            color: #fff;
+            border-color: #2a9d8f;
+        }
+        .hobby-tag:active i {
+            color: #fff !important;
+        }
+        .hobby-tag i {
+            width: 20px;
+            text-align: center;
+            pointer-events: none;
+        }
+        .cert-card {
+            background: linear-gradient(135deg, #fff5e6, #fff);
+            border-radius: 20px;
+            padding: 18px 22px;
+            border: 1px solid rgba(244, 162, 97, .2);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 12px 0;
+        }
+        .cert-card i {
+            font-size: 2.2rem;
+            color: #e9c46a;
+            flex-shrink: 0;
+        }
+        .cert-card strong {
+            display: block;
+            font-size: 1.05rem;
+            color: #264653;
+        }
+        .cert-card small {
+            color: #5a7a72;
+        }
+        .skill-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .skill-pill {
+            background: rgba(255, 255, 255, .8);
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-size: .85rem;
+            font-weight: 600;
+            border: 1px solid rgba(42, 157, 143, .1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #264653;
+            min-height: 44px;
+            touch-action: manipulation;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        .skill-pill i {
+            color: #f4a261;
+            pointer-events: none;
+        }
+
+        /* ===== AI诊断 ===== */
+        .diagnostic-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 8px 0 16px;
+        }
+        .diag-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, .7);
+            border-radius: 16px;
+            padding: 14px 18px;
+            border: 1px solid rgba(42, 157, 143, .08);
+            flex-wrap: wrap;
+            gap: 8px;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            min-height: 48px;
+        }
+        .diag-label {
+            font-weight: 700;
+            color: #264653;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .diag-label i {
+            color: #f4a261;
+            width: 20px;
+            text-align: center;
+        }
+        .diag-value {
+            background: rgba(233, 196, 106, .15);
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: .95rem;
+            color: #264653;
+            text-align: right;
+            max-width: 70%;
+            border: 1px solid rgba(233, 196, 106, .2);
+        }
+        .diag-conclusion {
+            background: linear-gradient(135deg, #e8f4f2, #fff);
+            border-radius: 20px;
+            padding: 16px 20px;
+            margin-top: 12px;
+            border-left: 4px solid #2a9d8f;
+            font-weight: 500;
+            color: #1e2a3a;
+            box-shadow: 0 4px 12px rgba(42, 157, 143, .06);
+        }
+        .diag-conclusion i {
+            color: #2a9d8f;
+            margin-right: 8px;
+        }
+
+        /* ===== 联系方式 ===== */
+        .contact-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 8px 0;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: rgba(255, 255, 255, .8);
+            padding: 14px 20px;
+            border-radius: 60px;
+            border: 1px solid rgba(42, 157, 143, .08);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .02);
+            font-weight: 500;
+            cursor: pointer;
+            transition: .2s;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            touch-action: manipulation;
+            min-height: 52px;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        .contact-item:active {
+            transform: scale(.97);
+            border-color: #f4a261;
+            background: #fff5e6;
+        }
+        .contact-item i {
+            color: #f4a261;
+            font-size: 1.2rem;
+            width: 28px;
+            text-align: center;
+            flex-shrink: 0;
+            pointer-events: none;
+        }
+        .contact-item .copy-hint {
+            margin-left: auto;
+            font-size: .7rem;
+            background: rgba(233, 196, 106, .15);
+            padding: 2px 12px;
+            border-radius: 30px;
+            color: #5a7a72;
+            font-weight: 400;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+        .social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 8px;
+        }
+        .social-links a {
+            background: rgba(255, 255, 255, .8);
+            padding: 12px 20px;
+            border-radius: 40px;
+            border: 1px solid rgba(42, 157, 143, .1);
+            text-decoration: none;
+            color: #264653;
+            font-weight: 600;
+            font-size: .9rem;
+            flex: 1;
+            text-align: center;
+            transition: .2s;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            touch-action: manipulation;
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        .social-links a:active {
+            background: #f4a261;
+            color: #fff;
+            border-color: #e9c46a;
+        }
+
+        /* ===== 章节底部导航 ===== */
+        .chapter-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 24px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(42, 157, 143, .08);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .chapter-nav .nav-link {
+            background: rgba(42, 157, 143, .08);
+            padding: 10px 18px;
+            border-radius: 40px;
+            font-size: .85rem;
+            font-weight: 600;
+            color: #264653;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: .2s;
+            border: 1px solid transparent;
+            touch-action: manipulation;
+            min-height: 44px;
+            min-width: 44px;
+            -webkit-user-select: none;
+            user-select: none;
+            cursor: pointer;
+        }
+        .chapter-nav .nav-link i {
+            color: #f4a261;
+            pointer-events: none;
+        }
+        .chapter-nav .nav-link:active {
+            background: #2a9d8f;
+            color: #fff;
+            border-color: #2a9d8f;
+        }
+        .chapter-nav .nav-link:active i {
+            color: #fff;
+        }
+        .chapter-nav .nav-link.disabled {
+            opacity: .3;
+            pointer-events: none;
+            cursor: default;
+        }
+        /* 目录按钮 - 特殊样式 */
+        .chapter-nav .to-top {
+            background: rgba(255, 215, 0, .12);
+            padding: 10px 16px;
+            border-radius: 40px;
+            font-size: .85rem;
+            text-decoration: none;
+            color: #2a5c55;
+            font-weight: 600;
+            transition: .2s;
+            touch-action: manipulation;
+            cursor: pointer;
+            border: 1px solid rgba(233, 196, 106, .3);
+            min-height: 44px;
+            min-width: 44px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        .chapter-nav .to-top:active {
+            background: #e9c46a;
+            color: #fff;
+            border-color: #f4a261;
+            transform: scale(.95);
+        }
+
+        /* ===== 页脚 ===== */
+        .footer-note {
+            text-align: center;
+            font-size: .85rem;
+            color: #4f7a72;
+            padding: 16px 0 4px;
+            text-shadow: 0 1px 2px rgba(255, 255, 255, .5);
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        .footer-note i {
+            color: #f4a261;
+        }
+
+        /* ===== Toast 提示 ===== */
+        .toast-message {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #264653;
+            color: #fff;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: .95rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .15);
+            opacity: 0;
+            transition: opacity .3s ease;
+            pointer-events: none;
+            z-index: 999;
+            white-space: nowrap;
+            will-change: opacity;
+        }
+        .toast-message.show {
+            opacity: 1;
+        }
+
+        /* ===== 目录模态框 ===== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(30, 42, 58, .55);
+            z-index: 200;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .3s ease;
+            -webkit-tap-highlight-color: transparent;
+            padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        /* 模态框面板 - 底部弹出 */
+        .modal-sheet {
+            background: rgba(255, 255, 255, .95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 28px 28px 0 0;
+            width: 100%;
+            max-width: 600px;
+            max-height: 75vh;
+            max-height: 75dvh;
+            overflow-y: auto;
+            padding: 8px 16px 28px;
+            box-shadow: 0 -8px 40px rgba(0, 0, 0, .18);
+            transform: translateY(100%);
+            transition: transform .35s cubic-bezier(.4, 0, .2, 1);
+            will-change: transform;
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
+        }
+        .modal-overlay.active .modal-sheet {
+            transform: translateY(0);
+        }
+        /* 模态框拖拽条 */
+        .modal-handle {
+            width: 40px;
+            height: 5px;
+            background: rgba(0, 0, 0, .2);
+            border-radius: 10px;
+            margin: 10px auto 16px;
+            flex-shrink: 0;
+        }
+        /* 模态框标题 */
+        .modal-title {
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: #264653;
+            margin-bottom: 16px;
+            letter-spacing: -.2px;
+            -webkit-user-select: none;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .modal-title i {
+            color: #f4a261;
+        }
+        /* 模态框章节列表 */
+        .modal-chapter-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .modal-chapter-btn {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: rgba(42, 157, 143, .06);
+            border: 1px solid rgba(42, 157, 143, .1);
+            border-radius: 18px;
+            padding: 16px 20px;
+            cursor: pointer;
+            text-decoration: none;
+            color: #1e2a3a;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: .2s ease;
+            touch-action: manipulation;
+            min-height: 56px;
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .modal-chapter-btn:active {
+            background: #2a9d8f;
+            color: #fff;
+            border-color: #2a9d8f;
+            transform: scale(.97);
+        }
+        .modal-chapter-btn:active .modal-chapter-icon {
+            background: #fff;
+            color: #2a9d8f;
+        }
+        .modal-chapter-btn:active .modal-chapter-num {
+            color: #fff;
+        }
+        .modal-chapter-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f4a261, #e9c46a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .95rem;
+            color: #fff;
+            flex-shrink: 0;
+            transition: .2s ease;
+        }
+        .modal-chapter-num {
+            font-size: .75rem;
+            color: #6a85a5;
+            font-weight: 400;
+            margin-left: auto;
+            transition: .2s ease;
+        }
+        /* 模态框关闭按钮 */
+        .modal-close-btn {
+            display: block;
+            width: 100%;
+            margin-top: 16px;
+            padding: 14px;
+            border-radius: 40px;
+            background: rgba(0, 0, 0, .04);
+            border: 1px solid rgba(0, 0, 0, .08);
+            font-weight: 600;
+            font-size: .95rem;
+            color: #5a7a72;
+            cursor: pointer;
+            text-align: center;
+            touch-action: manipulation;
+            min-height: 48px;
+            transition: .2s ease;
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .modal-close-btn:active {
+            background: rgba(0, 0, 0, .1);
+            transform: scale(.97);
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 480px) {
+            .chapter {
+                padding: 20px 16px;
+                border-radius: 28px;
+            }
+            .chapter-header h2 {
+                font-size: 1.2rem;
+            }
+            .toc-wrapper {
+                padding: 8px 10px;
+                border-radius: 40px;
+            }
+            .toc-link {
+                font-size: .75rem;
+                padding: 7px 14px;
+                min-height: 40px;
+            }
+            .contact-item {
+                padding: 12px 16px;
+                font-size: .9rem;
+            }
+            .hobby-tag {
+                font-size: .8rem;
+                padding: 8px 16px;
+                min-height: 44px;
+            }
+            .chapter-nav .nav-link {
+                font-size: .75rem;
+                padding: 8px 12px;
+                min-height: 40px;
+            }
+            .chapter-nav .to-top {
+                font-size: .75rem;
+                padding: 8px 12px;
+                min-height: 40px;
+            }
+            .diag-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+            }
+            .diag-value {
+                max-width: 100%;
+                text-align: left;
+                width: 100%;
+            }
+            body {
+                background: linear-gradient(145deg, #d4f1f9, #fff5e6 80%, #fde8d4);
+            }
+            .modal-sheet {
+                border-radius: 22px 22px 0 0;
+                padding: 6px 12px 24px;
+                max-height: 70vh;
+                max-height: 70dvh;
+            }
+            .modal-chapter-btn {
+                padding: 14px 16px;
+                font-size: .9rem;
+                min-height: 50px;
+                border-radius: 14px;
+                gap: 10px;
+            }
+            .modal-chapter-icon {
+                width: 34px;
+                height: 34px;
+                font-size: .8rem;
+            }
+            .modal-close-btn {
+                padding: 12px;
+                font-size: .85rem;
+                min-height: 44px;
+            }
+            .modal-title {
+                font-size: 1rem;
+                margin-bottom: 12px;
+            }
+        }
+        @media (min-width: 768px) {
+            .modal-sheet {
+                border-radius: 32px;
+                margin: 0 20px 20px;
+                max-height: 60vh;
+                max-height: 60dvh;
+            }
+            .modal-overlay {
+                align-items: center;
+            }
+            .modal-sheet {
+                transform: translateY(40px) scale(.96);
+                border-radius: 28px;
+            }
+            .modal-overlay.active .modal-sheet {
+                transform: translateY(0) scale(1);
+            }
+        }
+        /* 减少动画偏好 */
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            .modal-overlay,
+            .modal-sheet {
+                transition: none;
+            }
+            .modal-sheet {
+                transform: none;
+            }
+            .modal-overlay.active .modal-sheet {
+                transform: none;
+            }
+            * {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+    <!-- Font Awesome 异步加载：使用 media="print" 技巧，加载后自动应用到所有媒体 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" media="print" onload="this.media='all';this.onload=null;">
+    <noscript>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    </noscript>
+</head>
+<body>
+
+    <!-- Toast 提示 -->
+    <div id="toast" class="toast-message" aria-live="polite">✅ 已复制</div>
+
+    <!-- ===== 目录模态框 ===== -->
+    <div class="modal-overlay" id="modalOverlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-sheet" id="modalSheet">
+            <div class="modal-handle"></div>
+            <div class="modal-title" id="modalTitle">
+                <i class="fas fa-list-ul"></i> 章节目录
+            </div>
+            <div class="modal-chapter-list">
+                <button class="modal-chapter-btn" data-target="ch1" aria-label="跳转到第1章：关于我">
+                    <span class="modal-chapter-icon"><i class="fas fa-sun"></i></span>
+                    <span>关于我</span>
+                    <span class="modal-chapter-num">第 1 章</span>
+                </button>
+                <button class="modal-chapter-btn" data-target="ch2" aria-label="跳转到第2章：我的爱好">
+                    <span class="modal-chapter-icon"><i class="fas fa-ice-cream"></i></span>
+                    <span>我的爱好</span>
+                    <span class="modal-chapter-num">第 2 章</span>
+                </button>
+                <button class="modal-chapter-btn" data-target="ch3" aria-label="跳转到第3章：硬核亮点">
+                    <span class="modal-chapter-icon"><i class="fas fa-medal"></i></span>
+                    <span>硬核亮点</span>
+                    <span class="modal-chapter-num">第 3 章</span>
+                </button>
+                <button class="modal-chapter-btn" data-target="ch4" aria-label="跳转到第4章：AI诊断报告">
+                    <span class="modal-chapter-icon"><i class="fas fa-umbrella-beach"></i></span>
+                    <span>AI 诊断报告</span>
+                    <span class="modal-chapter-num">第 4 章</span>
+                </button>
+                <button class="modal-chapter-btn" data-target="ch5" aria-label="跳转到第5章：联系我">
+                    <span class="modal-chapter-icon"><i class="fas fa-water"></i></span>
+                    <span>联系我</span>
+                    <span class="modal-chapter-num">第 5 章</span>
+                </button>
+            </div>
+            <button class="modal-close-btn" id="modalCloseBtn" aria-label="关闭目录">
+                <i class="fas fa-times"></i> 关闭目录
+            </button>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <!-- ===== 顶部导航条 ===== -->
+        <nav class="toc-wrapper" id="toc" aria-label="快速章节导航">
+            <div class="toc-scroll">
+                <a href="#ch1" class="toc-link"><i class="fas fa-sun"></i> 关于我</a>
+                <a href="#ch2" class="toc-link"><i class="fas fa-ice-cream"></i> 爱好</a>
+                <a href="#ch3" class="toc-link"><i class="fas fa-medal"></i> 硬核技能</a>
+                <a href="#ch4" class="toc-link"><i class="fas fa-umbrella-beach"></i> AI诊断</a>
+                <a href="#ch5" class="toc-link"><i class="fas fa-water"></i> 联系我</a>
+            </div>
+        </nav>
+
+        <!-- ===== 第一章 ===== -->
+        <section class="chapter" id="ch1">
+            <div class="chapter-header"><span class="num">01</span><h2><i class="fas fa-sun"></i> 关于我</h2></div>
+            <div class="about-text">
+                <p><i class="fas fa-map-pin"></i> 从"天彭牡丹之乡"四川彭州天彭镇走来，现就读于 <strong>重庆工业职业技术大学 · 车辆工程学院</strong>，主攻 <strong>新能源汽车工程技术</strong>。</p>
+                <p><i class="fas fa-basketball-ball"></i> 篮球场上认识我算你"捡到宝"了——投篮基本不沾框，但快乐至上，场场都是"精神图腾"。</p>
+                <p><i class="fas fa-bicycle"></i> 喜欢骑自行车溜达，曾拍过不少好看的风景照，可惜手滑全删了（心疼自己三秒）。</p>
+                <p><i class="fas fa-running"></i> 跑步和健身是日常，虽然现在还不够强大，但我相信大学四年能把自己练成想要的样子。</p>
+                <div class="highlight-box">
+                    <i class="fas fa-robot" style="margin-right:8px;color:#f4a261;"></i>
+                    <strong>AI 彩蛋：</strong> 已拿下阿里 AI 训练师证书，正在和 AI 合作写小说，战绩 0 胜 —— 它崩过、我改过、故事没了，但战斗还在继续。🏄‍♂️
+                </div>
+            </div>
+            <div class="chapter-nav">
+                <span class="nav-link disabled"><i class="fas fa-arrow-left"></i> 上一章</span>
+                <button class="to-top" onclick="openModal()" aria-label="打开章节目录">
+                    <i class="fas fa-list-ul"></i> 目录
+                </button>
+                <a href="#ch2" class="nav-link">下一章 <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </section>
+
+        <!-- ===== 第二章 ===== -->
+        <section class="chapter" id="ch2">
+            <div class="chapter-header"><span class="num">02</span><h2><i class="fas fa-ice-cream" style="color:#e9c46a;"></i> 我的爱好</h2></div>
+            <div class="hobby-tags">
+                <span class="hobby-tag"><i class="fas fa-basketball-ball" style="color:#f4a261;"></i> 篮球 (又菜又爱玩)</span>
+                <span class="hobby-tag"><i class="fas fa-microchip" style="color:#2a9d8f;"></i> AI创作 (已持证)</span>
+                <span class="hobby-tag"><i class="fas fa-book-open" style="color:#e9c46a;"></i> 看小说 (科幻/网文)</span>
+                <span class="hobby-tag"><i class="fas fa-bicycle" style="color:#2a9d8f;"></i> 骑行 & 风景</span>
+                <span class="hobby-tag"><i class="fas fa-dumbbell" style="color:#f4a261;"></i> 跑步 · 健身</span>
+            </div>
+            <p style="margin-top:18px;color:#2a5c55;font-size:.95rem;">
+                <i class="fas fa-lightbulb" style="color:#e9c46a;"></i> 理想中的一天：上午用 AI 写点脑洞，下午骑车去江边吹风，傍晚打场"三不沾"球赛，晚上举铁然后看小说追更。🍉
+            </p>
+            <div class="chapter-nav">
+                <a href="#ch1" class="nav-link"><i class="fas fa-arrow-left"></i> 上一章</a>
+                <button class="to-top" onclick="openModal()" aria-label="打开章节目录">
+                    <i class="fas fa-list-ul"></i> 目录
+                </button>
+                <a href="#ch3" class="nav-link">下一章 <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </section>
+
+        <!-- ===== 第三章 ===== -->
+        <section class="chapter" id="ch3">
+            <div class="chapter-header"><span class="num">03</span><h2><i class="fas fa-medal"></i> 硬核亮点</h2></div>
+            <div class="cert-card">
+                <i class="fas fa-award"></i>
+                <div><strong>🏅 阿里巴巴人工智能训练师</strong><small>已获认证 · 具备 AI 应用与落地能力</small></div>
+            </div>
+            <div style="margin-top:6px;">
+                <p style="margin-bottom:6px;"><i class="fas fa-check-circle" style="color:#2a9d8f;"></i> 擅长 Prompt 工程、AI 绘图、内容创作，喜欢用 AI 瞎捣鼓。</p>
+                <p><i class="fas fa-check-circle" style="color:#2a9d8f;"></i> 书架上是《三体》和网文混搭，脑洞随时在线。</p>
+            </div>
+            <div class="skill-pills">
+                <span class="skill-pill"><i class="fas fa-code"></i> Prompt工程</span>
+                <span class="skill-pill"><i class="fas fa-palette"></i> AI绘图</span>
+                <span class="skill-pill"><i class="fas fa-file-alt"></i> 内容创作</span>
+                <span class="skill-pill"><i class="fas fa-bicycle"></i> 骑行达人</span>
+            </div>
+            <div class="chapter-nav">
+                <a href="#ch2" class="nav-link"><i class="fas fa-arrow-left"></i> 上一章</a>
+                <button class="to-top" onclick="openModal()" aria-label="打开章节目录">
+                    <i class="fas fa-list-ul"></i> 目录
+                </button>
+                <a href="#ch4" class="nav-link">下一章 <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </section>
+
+        <!-- ===== 第四章 ===== -->
+        <section class="chapter" id="ch4">
+            <div class="chapter-header"><span class="num">04</span><h2><i class="fas fa-umbrella-beach" style="color:#f4a261;"></i> AI 诊断报告</h2></div>
+            <p style="color:#2a5c55;margin-bottom:16px;font-size:.95rem;">
+                <i class="fas fa-flask" style="color:#2a9d8f;"></i> 基于黄熙锐的自述和周围人的"碎碎念"生成，配上一杯冰柠檬水🍋 阅读更佳。
+            </p>
+            <div class="diagnostic-grid">
+                <div class="diag-item"><span class="diag-label"><i class="fas fa-basketball-ball"></i> 投篮命中率</span><span class="diag-value">低于阈值 · 建议归为"行为艺术"</span></div>
+                <div class="diag-item"><span class="diag-label"><i class="fas fa-smile"></i> 球场快乐指数</span><span class="diag-value">爆表 ☀️ · 超出常规监测范围</span></div>
+                <div class="diag-item"><span class="diag-label"><i class="fas fa-dumbbell"></i> 自律运动频次</span><span class="diag-value">日均 1 次 · 远超同寝平均</span></div>
+                <div class="diag-item"><span class="diag-label"><i class="fas fa-utensils"></i> 食堂生存能力</span><span class="diag-value">100% · 水果摄入优先级最高 🍉</span></div>
+                <div class="diag-item"><span class="diag-label"><i class="fas fa-pen-fancy"></i> AI 协作写小说</span><span class="diag-value">失败率 100% · 精神可嘉 🌊</span></div>
+            </div>
+            <div class="diag-conclusion">
+                <i class="fas fa-check-circle"></i> 综合结论：此人状态稳定，适合交友、组队打球、一起喂 AI。建议多约他吃水果拼盘。
+            </div>
+            <div class="chapter-nav">
+                <a href="#ch3" class="nav-link"><i class="fas fa-arrow-left"></i> 上一章</a>
+                <button class="to-top" onclick="openModal()" aria-label="打开章节目录">
+                    <i class="fas fa-list-ul"></i> 目录
+                </button>
+                <a href="#ch5" class="nav-link">下一章 <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </section>
+
+        <!-- ===== 第五章 ===== -->
+        <section class="chapter" id="ch5">
+            <div class="chapter-header"><span class="num">05</span><h2><i class="fas fa-water"></i> 联系我</h2></div>
+            <p style="margin-bottom:16px;color:#2a5c55;">
+                <i class="fas fa-paper-plane" style="color:#f4a261;"></i> 坐标车辆工程学院，随时欢迎搭伙 —— 打球、聊 AI、聊新能源车、约跑步，找我就对了！🏖️
+            </p>
+            <div class="contact-list">
+                <div class="contact-item" onclick="copyText('13688423202')" role="button" tabindex="0" aria-label="复制电话号码 13688423202">
+                    <i class="fas fa-phone-alt"></i> 13688423202
+                    <span class="copy-hint">点击复制</span>
+                </div>
+                <div class="contact-item" onclick="copyText('1918438633@qq.com')" role="button" tabindex="0" aria-label="复制邮箱 1918438633@qq.com">
+                    <i class="fas fa-envelope"></i> 1918438633@qq.com
+                    <span class="copy-hint">点击复制</span>
+                </div>
+            </div>
+            <div class="social-links">
+                <a href="#" role="button"><i class="fab fa-qq"></i> QQ</a>
+                <a href="#" role="button"><i class="fab fa-weixin"></i> 微信</a>
+            </div>
+            <div class="chapter-nav">
+                <a href="#ch4" class="nav-link"><i class="fas fa-arrow-left"></i> 上一章</a>
+                <button class="to-top" onclick="openModal()" aria-label="打开章节目录">
+                    <i class="fas fa-list-ul"></i> 目录
+                </button>
+                <span class="nav-link disabled">下一章 <i class="fas fa-arrow-right"></i></span>
+            </div>
+        </section>
+
+        <!-- 页脚 -->
+        <div class="footer-note">
+            <i class="fas fa-code"></i> 用 AI 写的夏日个人页 · 重庆工业职业技术大学 · 2026 <i class="fas fa-ice-cream"></i>
+        </div>
+    </div>
+
+    <script defer>
+        // ===== 目录模态框逻辑 =====
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalSheet = document.getElementById('modalSheet');
+        const modalCloseBtn = document.getElementById('modalCloseBtn');
+        const chapterButtons = document.querySelectorAll('.modal-chapter-btn');
+        let lastFocusedEl = null; // 保存打开模态框前的焦点元素
+        let modalOpen = false;
+
+        /** 打开目录模态框 */
+        function openModal() {
+            if (modalOpen) return;
+            modalOpen = true;
+            lastFocusedEl = document.activeElement;
+            document.body.classList.add('modal-open');
+            modalOverlay.classList.add('active');
+            modalOverlay.setAttribute('aria-hidden', 'false');
+            // 焦点移动到模态框内的关闭按钮
+            setTimeout(function() {
+                modalCloseBtn.focus();
+            }, 100);
+            // 绑定ESC键
+            document.addEventListener('keydown', handleEscKey);
+        }
+
+        /** 关闭目录模态框 */
+        function closeModal() {
+            if (!modalOpen) return;
+            modalOpen = false;
+            document.body.classList.remove('modal-open');
+            modalOverlay.classList.remove('active');
+            modalOverlay.setAttribute('aria-hidden', 'true');
+            document.removeEventListener('keydown', handleEscKey);
+            // 恢复焦点
+            if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+                setTimeout(function() {
+                    lastFocusedEl.focus();
+                }, 150);
+            }
+        }
+
+        /** ESC键处理 */
+        function handleEscKey(e) {
+            if (e.key === 'Escape' || e.keyCode === 27) {
+                e.preventDefault();
+                closeModal();
+            }
+        }
+
+        /** 跳转到指定章节并关闭模态框 */
+        function navigateToChapter(chapterId) {
+            closeModal();
+            // 短暂延迟让模态框关闭动画开始后再跳转
+            setTimeout(function() {
+                var target = document.getElementById(chapterId);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    // 更新URL哈希（不触发默认跳转）
+                    if (history.pushState) {
+                        history.pushState(null, null, '#' + chapterId);
+                    }
+                }
+            }, 200);
+        }
+
+        // 点击遮罩关闭
+        modalOverlay.addEventListener('click', function(e) {
+            // 只有点击在遮罩本身（而非modal-sheet内部）时才关闭
+            if (e.target === modalOverlay) {
+                closeModal();
+            }
+        });
+
+        // 关闭按钮
+        modalCloseBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            closeModal();
+        });
+
+        // 章节按钮点击事件（使用事件委托提高性能）
+        document.querySelector('.modal-chapter-list').addEventListener('click', function(e) {
+            var btn = e.target.closest('.modal-chapter-btn');
+            if (!btn) return;
+            var targetId = btn.getAttribute('data-target');
+            if (targetId) {
+                navigateToChapter(targetId);
+            }
+        });
+
+        // 触摸滑动关闭（在modal-sheet上向下滑动超过阈值时关闭）
+        var touchStartY = 0;
+        var touchCurrentY = 0;
+        var isDragging = false;
+        var dragThreshold = 80; // 下滑超过80px触发关闭
+
+        modalSheet.addEventListener('touchstart', function(e) {
+            // 仅在内容滚动到顶部时启用下滑关闭
+            if (modalSheet.scrollTop <= 0) {
+                touchStartY = e.touches[0].clientY;
+                isDragging = true;
+                modalSheet.style.transition = 'none';
+            }
+        }, { passive: true });
+
+        modalSheet.addEventListener('touchmove', function(e) {
+            if (!isDragging) return;
+            touchCurrentY = e.touches[0].clientY;
+            var deltaY = touchCurrentY - touchStartY;
+            if (deltaY > 0) {
+                // 只允许向下拖拽
+                modalSheet.style.transform = 'translateY(' + deltaY + 'px)';
+            } else {
+                modalSheet.style.transform = 'translateY(0)';
+            }
+        }, { passive: true });
+
+        modalSheet.addEventListener('touchend', function() {
+            if (!isDragging) return;
+            isDragging = false;
+            modalSheet.style.transition = 'transform .35s cubic-bezier(.4, 0, .2, 1)';
+            var deltaY = touchCurrentY - touchStartY;
+            if (deltaY > dragThreshold) {
+                // 超过阈值，关闭模态框
+                closeModal();
+            }
+            // 恢复位置
+            modalSheet.style.transform = '';
+            touchStartY = 0;
+            touchCurrentY = 0;
+        });
+
+        // 暴露到全局作用域，供onclick调用
+        window.openModal = openModal;
+        window.closeModal = closeModal;
+
+        // ===== 复制功能 =====
+        function copyText(text) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(function() {
+                    showToast('✅ 已复制: ' + text);
+                }).catch(function() {
+                    fallbackCopy(text);
+                });
+            } else {
+                fallbackCopy(text);
+            }
+        }
+
+        function fallbackCopy(text) {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            ta.style.top = '-9999px';
+            ta.setAttribute('readonly', '');
+            document.body.appendChild(ta);
+            ta.select();
+            ta.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                showToast('✅ 已复制: ' + text);
+            } catch (e) {
+                showToast('❌ 复制失败，请手动复制');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function showToast(msg) {
+            var t = document.getElementById('toast');
+            if (!t) return;
+            t.textContent = msg;
+            t.classList.add('show');
+            clearTimeout(t._timer);
+            t._timer = setTimeout(function() {
+                t.classList.remove('show');
+            }, 2000);
+        }
+
+        // 暴露到全局
+        window.copyText = copyText;
+    </script>
+
+</body>
+</html>
